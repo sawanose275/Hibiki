@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#06181c">
+  <meta name="google-site-verification" content="oZuEVs2lOSCVK3rTdaML4bWg3d0w2b6SN7mDNameiKM">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; media-src 'self'; connect-src 'self' https://accounts.spotify.com https://api.spotify.com; object-src 'none'; base-uri 'self'; form-action 'none';">
+  <meta name="description" content="Hibiki — Shuffle and sort Spotify playlists of any size by album, artist, name, release date, duration, popularity, and date added.">
+  <meta name="keywords" content="Hibiki, Spotify playlist organizer, shuffle Spotify playlist, sort Spotify playlist, organizar playlist Spotify, embaralhar playlist Spotify">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://sawanose275.github.io/Hibiki/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hibiki">
+  <meta property="og:title" content="Hibiki (響) — Spotify Playlist Organizer">
+  <meta property="og:description" content="Shuffle and sort Spotify playlists of any size directly in your browser.">
+  <meta property="og:url" content="https://sawanose275.github.io/Hibiki/">
+  <meta property="og:image" content="https://sawanose275.github.io/Hibiki/assets/wallpapers/vista-aurora.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1440">
+  <meta property="og:image:alt" content="Hibiki (響) — Spotify Playlist Organizer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hibiki (響) — Spotify Playlist Organizer">
+  <meta name="twitter:description" content="Shuffle and sort Spotify playlists of any size directly in your browser.">
+  <meta name="twitter:image" content="https://sawanose275.github.io/Hibiki/assets/wallpapers/vista-aurora.jpg">
+  <meta name="twitter:image:alt" content="Hibiki (響) — Spotify Playlist Organizer">
+  <title>Hibiki · 響</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Hibiki",
+    "alternateName": "Hibiki (響)",
+    "url": "https://sawanose275.github.io/Hibiki/",
+    "description": "Shuffle and sort Spotify playlists of any size by album, artist, name, release date, duration, popularity, and date added directly in your browser.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript",
+    "inLanguage": ["en", "pt", "es", "fr", "de", "it", "ja", "ko", "zh", "ru"],
+    "image": "https://sawanose275.github.io/Hibiki/assets/wallpapers/vista-aurora.jpg",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/css/style.css?v=12">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/icons/favicon.png?v=5">
+  <link rel="apple-touch-icon" href="assets/icons/favicon.png?v=5">
+</head>
+<body>
+
+  <!-- Background -->
+  <div class="backdrop" aria-hidden="true">
+    <div class="bg-layer" id="bg-layer"></div>
+    <div class="bg-vignette"></div>
+  </div>
+
+  <!-- =========================================================
+       SCREEN 1: LOGIN
+       ========================================================= -->
+  <section id="login-screen" class="screen active">
+    <div class="glass-shell shell-login">
+      <header class="shell-header header-compact">
+        <div class="brand">
+          <span class="brand-seal" aria-hidden="true">響</span>
+          <span class="brand-name">Hibiki</span>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="icon-btn" data-menu="themes" data-i18n-title="toolWallpapers" title="Wallpapers">
+            <img class="ico ico-18" src="assets/icons/aero/wallpaper.ico" alt="">
+          </button>
+          <button type="button" class="icon-btn sound-toggle-btn" data-sound-toggle data-i18n-title="toggleSoundTip" title="Mute / Unmute Sounds" aria-pressed="false">
+            <span class="sound-svg" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lang-trigger" data-lang-trigger title="Language" aria-haspopup="menu" aria-expanded="false">EN</button>
+          <button type="button" class="icon-btn" data-menu="help" data-i18n-title="helpTitle" title="Help">
+            <img class="ico ico-18" src="assets/icons/aero/help.ico" alt="">
+          </button>
+        </div>
+      </header>
+
+      <div class="login-body">
+        <div class="login-hero">
+          <div class="login-emblem">
+            <img src="assets/icons/aero/music.ico" alt="">
+          </div>
+          <h1 class="login-title" data-i18n="npTitle">Hibiki · Spotify Organizer</h1>
+          <p class="login-sub" data-i18n="npSub">Organize your playlists your way</p>
+        </div>
+
+        <ul class="feature-pills">
+          <li>
+            <img class="ico ico-16" src="assets/icons/aero/cd.ico" alt="">
+            <span data-i18n="feat1">Shuffle (full, by album, by artist, by name)</span>
+          </li>
+          <li>
+            <img class="ico ico-16" src="assets/icons/aero/folder-music.ico" alt="">
+            <span data-i18n="feat2">Name · Artist · Album</span>
+          </li>
+          <li>
+            <img class="ico ico-16" src="assets/icons/aero/star.ico" alt="">
+            <span data-i18n="feat3">Release date · Duration · Popularity</span>
+          </li>
+        </ul>
+
+        <button type="button" class="glass-btn btn-block" id="config-toggle" aria-expanded="false" aria-controls="config-panel">
+          <span class="btn-label">
+            <img class="ico ico-18" src="assets/icons/aero/key.ico" alt="">
+            <span data-i18n="configToggle">Configure Client ID</span>
+          </span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="config-panel" id="config-panel">
+          <label class="field-label" for="client-id" data-i18n="clientIdLabel">Client ID:</label>
+          <input class="glass-input" type="text" id="client-id" autocomplete="off" spellcheck="false" data-i18n-placeholder="clientIdPlaceholder" placeholder="Paste your Client ID here...">
+          <label class="field-label" for="redirect-uri-input" data-i18n="redirectUriLabel">Redirect URI (must match Dashboard):</label>
+          <input class="glass-input" type="url" id="redirect-uri-input" autocomplete="off" spellcheck="false" placeholder="https://sawanose275.github.io/Hibiki/">
+          <p class="help-text" data-i18n-html="configHelpHtml">
+            Create an app at
+            <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener noreferrer">developer.spotify.com/dashboard</a>
+            and register the exact Redirect URI above.
+          </p>
+          <div class="config-actions">
+            <button type="button" class="glass-btn" id="save-config-btn">
+              <img class="ico ico-16" src="assets/icons/aero/save.ico" alt="">
+              <span data-i18n="saveBtn">Save</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="cta-btn btn-login-cta" id="login-btn">
+          <img class="ico ico-18" src="assets/icons/aero/globe.ico" alt="">
+          <span data-i18n="loginBtn">Log in with Spotify</span>
+        </button>
+      </div>
+
+      <footer class="shell-footer">
+        <span class="footer-meta" data-wp-label>Aurora</span>
+        <div class="footer-links">
+          <button type="button" class="link-subtle" data-menu="about" data-i18n="aboutShort">About</button>
+          <span class="dot" aria-hidden="true">·</span>
+          <button type="button" class="link-subtle" data-menu="help" data-i18n="helpTitle">Help</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2: PLAYLISTS GALLERY
+       ========================================================= -->
+  <section id="playlists-screen" class="screen">
+    <div class="glass-shell shell-main">
+      <header class="shell-header">
+        <div class="brand">
+          <span class="brand-seal" aria-hidden="true">響</span>
+          <span class="brand-name">Hibiki</span>
+        </div>
+
+        <div class="search-wrap">
+          <img class="ico ico-16" src="assets/icons/aero/search.ico" alt="">
+          <input type="search" id="playlist-search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Filter playlists...">
+        </div>
+
+        <div class="header-actions">
+          <div class="view-seg" role="group" aria-label="View mode">
+            <button type="button" class="seg-btn active" id="pl-view-grid-btn" aria-pressed="true" data-i18n="viewGrid">Grid</button>
+            <button type="button" class="seg-btn" id="pl-view-list-btn" aria-pressed="false" data-i18n="viewList">List</button>
+          </div>
+
+          <button type="button" class="glass-btn" data-menu="themes" data-i18n-title="toolWallpapers" title="Wallpapers">
+            <img class="ico ico-17" src="assets/icons/aero/wallpaper.ico" alt="">
+            <span class="btn-text-hide-sm" data-i18n="toolWallpapers">Wallpapers</span>
+          </button>
+
+          <div class="user-chip">
+            <img id="user-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
+            <span id="user-name"></span>
+          </div>
+
+          <button type="button" class="glass-btn btn-subtle-danger" id="logout-btn" data-i18n="logoutBtn">Log out</button>
+        </div>
+      </header>
+
+      <div class="playlists-body">
+        <div class="section-head">
+          <div class="section-head-left">
+            <img class="ico ico-22" src="assets/icons/aero/folder-music.ico" alt="">
+            <h2 data-i18n="startPlaylists">My Playlists</h2>
+          </div>
+        </div>
+
+        <div class="playlists-scroll">
+          <div class="playlists-grid view-grid" id="playlists-grid"></div>
+          <div class="loading-spinner" id="playlists-loading">
+            <div class="loader-track"><div class="loader-bar"></div></div>
+            <p data-i18n="loadingPlaylists">Loading playlists...</p>
+          </div>
+        </div>
+      </div>
+
+      <footer class="shell-footer">
+        <span class="footer-meta"><span data-i18n="wallpaperPrefix">Wallpaper:</span> <strong data-wp-label>Aurora</strong></span>
+        <div class="footer-links">
+          <button type="button" class="icon-btn-sm sound-toggle-btn" data-sound-toggle data-i18n-title="toggleSoundTip" title="Mute / Unmute Sounds" aria-pressed="false">
+            <span class="sound-svg" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="lang-trigger" data-lang-trigger title="Language" aria-haspopup="menu" aria-expanded="false">EN</button>
+          <button type="button" class="link-subtle" data-menu="about" data-i18n="aboutShort">About</button>
+          <button type="button" class="link-subtle" data-menu="help" data-i18n="helpTitle">Help</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 3: ORGANIZER
+       ========================================================= -->
+  <section id="organizer-screen" class="screen">
+    <div class="glass-shell shell-main">
+      <header class="shell-header">
+        <div class="brand">
+          <span class="brand-seal" aria-hidden="true">響</span>
+          <span class="brand-name">Hibiki</span>
+        </div>
+
+        <div class="search-wrap">
+          <img class="ico ico-16" src="assets/icons/aero/search.ico" alt="">
+          <input type="search" id="track-search" autocomplete="off" data-i18n-placeholder="filterTracksPlaceholder" placeholder="Search tracks or artists...">
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="glass-btn" id="back-btn">
+            <img class="ico ico-17" src="assets/icons/aero/folder-music.ico" alt="">
+            <span data-i18n="toolPlaylists">Playlists</span>
+          </button>
+          <button type="button" class="glass-btn" data-menu="themes" data-i18n-title="toolWallpapers" title="Wallpapers">
+            <img class="ico ico-17" src="assets/icons/aero/wallpaper.ico" alt="">
+            <span class="btn-text-hide-sm" data-i18n="toolWallpapers">Wallpapers</span>
+          </button>
+          <button type="button" class="glass-btn" id="undo-btn" data-i18n-title="toolUndo" title="Undo" disabled>
+            <img class="ico ico-16" src="assets/icons/aero/recycle.ico" alt="">
+            <span class="btn-text-hide-sm" data-i18n="toolUndo">Undo</span>
+          </button>
+          <button type="button" class="cta-btn" id="apply-btn" disabled>
+            <img class="ico ico-17" src="assets/icons/aero/save.ico" alt="">
+            <span data-i18n="saveSpotifyBtn">Save to Spotify</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="organizer-content">
+        <!-- Left Control Sidebar -->
+        <aside class="org-sidebar">
+          <!-- Playlist Artwork Hero -->
+          <div class="hero-card">
+            <img id="playlist-cover" class="hero-bg-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+            <div class="hero-scrim">
+              <strong id="playlist-title" class="hero-title"></strong>
+              <p id="playlist-desc" class="hero-desc"></p>
+              <span id="playlist-stats" class="hero-stats"></span>
+            </div>
+          </div>
+
+          <!-- Shuffle 2x2 Glass Grid -->
+          <div class="control-block">
+            <div class="section-label" data-i18n="sortGroupRandom">Shuffle</div>
+            <div class="shuffle-grid">
+              <button type="button" class="glass-tile sort-btn" data-sort="random" data-i18n-title="sortRandomTip" title="Shuffle all tracks randomly">
+                <img class="ico ico-18" src="assets/icons/aero/music.ico" alt="">
+                <span data-i18n="sortTotal">Full</span>
+              </button>
+              <button type="button" class="glass-tile sort-btn" data-sort="random-album" data-i18n-title="sortRandomAlbumTip" title="Shuffle album order while keeping album tracks grouped">
+                <img class="ico ico-18" src="assets/icons/aero/cd.ico" alt="">
+                <span data-i18n="sortRandomAlbum">By Album</span>
+              </button>
+              <button type="button" class="glass-tile sort-btn" data-sort="random-artist" data-i18n-title="sortRandomArtistTip" title="Shuffle artist order while keeping artist tracks grouped">
+                <img class="ico ico-18" src="assets/icons/aero/folder-music.ico" alt="">
+                <span data-i18n="sortRandomArtist">By Artist</span>
+              </button>
+              <button type="button" class="glass-tile sort-btn" data-sort="random-name" data-i18n-title="sortRandomNameTip" title="Group by starting letter and shuffle groups">
+                <img class="ico ico-18" src="assets/icons/aero/star.ico" alt="">
+                <span data-i18n="sortRandomName">By Name</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Sort Criteria (Clean Select + Quick Shortcut Pills) -->
+          <div class="control-block">
+            <label class="section-label" for="sort-select" data-i18n="sortByCriterion">Sort by Criterion</label>
+            <div class="select-wrap">
+              <select id="sort-select" class="glass-select">
+                <option value="" data-i18n="chooseCriterion">Choose a sort order...</option>
+                <option value="name-asc" data-i18n="sort_name-asc">Name A → Z</option>
+                <option value="name-desc" data-i18n="sort_name-desc">Name Z → A</option>
+                <option value="artist-asc" data-i18n="sort_artist-asc">Artist A → Z</option>
+                <option value="artist-desc" data-i18n="sort_artist-desc">Artist Z → A</option>
+                <option value="album-asc" data-i18n="sort_album-asc">Album A → Z</option>
+                <option value="album-desc" data-i18n="sort_album-desc">Album Z → A</option>
+                <option value="date-newest" data-i18n="sort_date-newest">Release — Newest</option>
+                <option value="date-oldest" data-i18n="sort_date-oldest">Release — Oldest</option>
+                <option value="duration-longest" data-i18n="sort_duration-longest">Duration — Longest</option>
+                <option value="duration-shortest" data-i18n="sort_duration-shortest">Duration — Shortest</option>
+                <option value="popularity-desc" data-i18n="sort_popularity-desc">Popularity — Most Popular</option>
+                <option value="popularity-asc" data-i18n="sort_popularity-asc">Popularity — Least Popular</option>
+                <option value="added-newest" data-i18n="sort_added-newest">Date Added — Newest</option>
+                <option value="added-oldest" data-i18n="sort_added-oldest">Date Added — Oldest</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">▾</span>
+            </div>
+
+            <div class="quick-sort-row">
+              <button type="button" class="quick-pill" data-quick-sort="name">A → Z</button>
+              <button type="button" class="quick-pill" data-quick-sort="date" data-i18n="quickRelease">Release</button>
+              <button type="button" class="quick-pill" data-quick-sort="duration" data-i18n="quickDuration">Duration</button>
+              <button type="button" class="quick-pill" data-quick-sort="popularity" data-i18n="quickPopularity">Popular</button>
+            </div>
+          </div>
+
+          <!-- Minimal Sidebar Footer -->
+          <div class="sidebar-footer">
+            <span class="footer-meta-trunc" data-wp-label>Aurora</span>
+            <div class="sidebar-footer-right">
+              <button type="button" class="icon-btn-sm sound-toggle-btn" data-sound-toggle data-i18n-title="toggleSoundTip" title="Mute / Unmute Sounds" aria-pressed="false">
+                <span class="sound-svg" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="lang-trigger" data-lang-trigger title="Language" aria-haspopup="menu" aria-expanded="false">EN</button>
+              <span class="user-mini" id="user-name-2"></span>
+              <img id="user-avatar-2" class="user-mini-avatar" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" hidden>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Tracks Preview Panel -->
+        <main class="org-main">
+          <div class="org-main-top">
+            <div class="preview-heading">
+              <span class="preview-title" data-i18n="previewHeading">Track Order Preview</span>
+              <span class="preview-count" id="organizer-status"></span>
+            </div>
+            <div class="action-bar is-hidden" id="action-bar">
+              <span class="active-badge" id="current-sort-label" data-i18n="noSortApplied">No sort applied</span>
+            </div>
+          </div>
+
+          <div class="tracks-scroll">
+            <div class="tracks-header">
+              <span class="track-num">#</span>
+              <button type="button" class="col-sort-btn track-title-col" data-col-sort="name">
+                <span data-i18n="colTitle">Title</span><span class="col-arrow" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="col-sort-btn track-album-col" data-col-sort="album">
+                <span data-i18n="colAlbum">Album</span><span class="col-arrow" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="col-sort-btn track-date-col" data-col-sort="added">
+                <span data-i18n="colAdded">Added</span><span class="col-arrow" aria-hidden="true"></span>
+              </button>
+              <button type="button" class="col-sort-btn track-duration-col" data-col-sort="duration">
+                <span data-i18n="colTime">Time</span><span class="col-arrow" aria-hidden="true"></span>
+              </button>
+            </div>
+
+            <div class="tracks-list" id="tracks-list"></div>
+
+            <div class="loading-spinner" id="tracks-loading">
+              <div class="loader-track"><div class="loader-bar"></div></div>
+              <p data-i18n="loadingTracks">Loading tracks...</p>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLOATING LANGUAGE MENU -->
+  <div class="lang-menu" id="lang-menu" role="menu"></div>
+
+  <!-- TOASTS -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- PROGRESS MODAL -->
+  <div id="progress-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="progress-title">
+    <div class="glass-dialog">
+      <div class="dialog-head">
+        <img class="ico ico-20" src="assets/icons/aero/save.ico" alt="">
+        <strong id="progress-title" data-i18n="savingToSpotify">Saving to Spotify...</strong>
+      </div>
+      <p class="dialog-sub" id="progress-text" data-i18n="savingDesc">Reordering playlist tracks</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INFO / ABOUT / HELP MODAL -->
+  <div id="info-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="info-title">
+    <div class="glass-dialog">
+      <div class="dialog-head">
+        <img class="ico ico-24" id="info-icon" src="assets/icons/aero/info.ico" alt="">
+        <strong id="info-title">About</strong>
+        <button type="button" class="dialog-close" id="info-close-x" data-i18n-aria="winClose" aria-label="Close">×</button>
+      </div>
+      <div class="dialog-body" id="info-text"></div>
+      <div class="dialog-foot">
+        <button type="button" class="cta-btn" id="info-ok" data-i18n="okBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WALLPAPERS GALLERY MODAL -->
+  <div id="themes-modal" class="modal is-hidden" role="dialog" aria-modal="true" aria-labelledby="themes-modal-title">
+    <div class="glass-dialog dialog-wide">
+      <div class="dialog-head">
+        <img class="ico ico-22" src="assets/icons/aero/wallpaper.ico" alt="">
+        <strong id="themes-modal-title" data-i18n="wallpapersModalTitle">Wallpapers</strong>
+        <button type="button" class="dialog-close" id="themes-close-x" data-i18n-aria="winClose" aria-label="Close">×</button>
+      </div>
+      <p class="dialog-sub" data-i18n="wallpapersModalSub">Choose a backdrop for Hibiki:</p>
+      <div class="wp-gallery" id="wallpaper-gallery"></div>
+      <div class="dialog-foot">
+        <button type="button" class="cta-btn" id="themes-ok-btn" data-i18n="doneBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="src/js/i18n.js?v=6"></script>
+  <script src="src/js/theme-sound.js?v=6"></script>
+  <script src="src/js/spotify-auth.js?v=4"></script>
+  <script src="src/js/spotify-api.js?v=5"></script>
+  <script src="src/js/sorters.js?v=4"></script>
+  <script src="src/js/app.js?v=8"></script>
+  <script src="src/js/desktop.js?v=6"></script>
+</body>
+</html>
